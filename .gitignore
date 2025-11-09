@@ -1,0 +1,30 @@
+# Build artifacts
+build/
+build_*/
+install/
+install_*/
+
+# FastFrames / build outputs
+fastframes/
+output_*/
+output_histograms/
+output_ntuples/
+*.root
+
+# Temporary and editor files
+*.o
+*.so
+*.d
+*.a
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
