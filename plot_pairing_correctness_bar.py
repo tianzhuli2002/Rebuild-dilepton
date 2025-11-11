@@ -150,7 +150,7 @@ def plot_grouped(cats, fr_b, fr_c, counts, out_png):
     x = np.arange(len(cats))
     width = 0.35
     fig, ax = plt.subplots(figsize=(10,6))
-    ax.bar(x - width/2, fr_b, width, label='baseline', color='C0')
+    ax.bar(x - width/2, fr_b, width, label='2 highest pT', color='C0')
     ax.bar(x + width/2, fr_c, width, label='chi2', color='C1')
     ax.set_xticks(x)
     ax.set_xticklabels(cats, rotation=45, ha='right')
