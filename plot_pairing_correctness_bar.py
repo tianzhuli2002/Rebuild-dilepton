@@ -174,6 +174,39 @@ def print_summary(summary):
         print(f"{cat:8} | baseline: {bkey:60} -> correct={bas[0]}, total={bas[1]}, frac_flag={bas[2]}")
         print(f"{'':8} | chi2:     {ckey:60} -> correct={chi[0]}, total={chi[1]}, frac_flag={chi[2]}")
 
+import json
+
+def save_event_eff_json(cats, fr_baseline, output_json):
+    """
+    Save the baseline/event efficiency by jet multiplicity to a JSON file
+    matching the structure of your eff.json.
+    """
+    data = {"event_eff_by_mult": {}}
+
+    # convert lists to mapping: "2", "3", "4", "5+"
+    for cat, frac in zip(cats, fr_baseline):
+        # convert category names to eff.json keys
+        if cat == "2jets":
+            key = "2"
+        elif cat == "3jets":
+            key = "3"
+        elif cat == "4jets":
+            key = "4"
+        elif cat == "5plus":
+            key = "5+"
+        elif cat == "all":
+            # optional, skip or store separately
+            key = "all"
+        else:
+            key = cat  # fallback
+
+        data["event_eff_by_mult"][key] = float(frac)
+
+    with open(output_json, "w") as f:
+        json.dump(data, f, indent=2)
+
+    print(f"Saved histogram-derived efficiencies to {output_json}")
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: plot_from_explicit_hist_names.py path/to/file.root out.png")
@@ -183,6 +216,8 @@ def main():
     summary = read_all_counts(root_file, mapping)
     print_summary(summary)
     cats, fr_b, fr_c, counts, warnings = build_plot_data(summary)
+    save_event_eff_json(cats, fr_b, "hist_event_eff.json")
+
     if warnings:
         print("Warnings:")
         for w in warnings:
